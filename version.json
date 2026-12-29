@@ -1,1 +1,1 @@
-{"version": "1.20.2", "build": 230, "minShell": 3, "sha256": "f9973941df36bf87ab245723d63b337f27fbe9a4a9f1f4c9033df02ac44eab59", "notes": "魔石を手に入りにくく、試練の周回報酬は1日1回に"}
+{"version": "1.21.0", "build": 231, "minShell": 3, "sha256": "2dc07555bf282f3eeae9e1c91579ba2a4cb450f82be9bb2bc6bc78de1bcb4b96", "notes": "魔石スロット登場、属性を廃止"}

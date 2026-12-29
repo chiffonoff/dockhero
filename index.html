@@ -457,6 +457,12 @@ body.raid #mid{visibility:hidden}body.raid #pips .bossbar{display:none}
 #pelem{grid-template-columns:minmax(0,1fr) 250px}.ecards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
 .ecard{position:relative;display:flex;flex-direction:column;gap:2px;padding:8px 7px;border-radius:12px;cursor:pointer;background:linear-gradient(170deg,color-mix(in srgb,var(--ec) 20%,transparent),rgba(255,255,255,.03));border:1px solid color-mix(in srgb,var(--ec) 45%,transparent);font-size:9px;color:#e6dcff}
 .ecard:hover{transform:translateY(-1px)}.ecard.no{opacity:.6}.ecard .eg{font-size:22px;font-weight:900;color:var(--ec);text-shadow:0 0 10px var(--ec)}.ecard b{font-size:11px;color:#fff}.ecard small{color:var(--sub);font-size:8.5px;line-height:1.3}.ecard .rc{font-weight:900;color:#7ff4ff;font-size:10px}.ecard em{font-style:normal;font-size:8px;color:var(--sub);margin-top:2px}.ecard .rlv{position:absolute;right:6px;top:6px;font-style:normal;font-size:9px;font-weight:900;color:var(--ec)}.ecard.max .rc{color:#7dffa8}
+#elbtn svg{width:17px;height:17px;fill:#ffd25e}#elbtn.on{background:linear-gradient(#fff2c0,#ffcf5e)}#elbtn.on svg{fill:#3a2400}
+#pelem .slcab{position:relative;flex:1;min-height:0;display:grid;place-items:start center;padding-top:4px}#slotcv{width:min(100%,582px);height:auto;max-height:100%;object-fit:contain;image-rendering:pixelated;cursor:pointer}
+#slotmsg{position:absolute;left:0;right:7%;bottom:0;text-align:center;pointer-events:none;opacity:0;transform:scale(.6)}#slotmsg.on{opacity:1;transform:none;transition:transform .25s cubic-bezier(.2,1.8,.4,1),opacity .1s}#slotmsg b{display:inline-block;padding:4px 20px;border-radius:12px;background:rgba(24,8,44,.88);border:2px solid #ffd25e;font-size:26px;color:#fff;text-shadow:0 0 12px #b46cff}#slotmsg .rc2{border-color:#ff5c6a;text-shadow:0 0 12px #ff5c6a;font-size:22px}
+.slnum{padding-right:26px;display:flex;justify-content:space-between;font-size:11px;color:var(--sub);margin-bottom:7px}.slnum span{display:flex;align-items:center;gap:4px}.slnum b{color:#fff;font-size:13px;font-variant-numeric:tabular-nums}.slnum .coin{width:11px;height:11px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff2c0,#ffb52e 60%,#c87a14)}
+.slgo{font-size:15px!important;padding:9px!important;display:flex;justify-content:center;align-items:baseline;gap:8px;color:#3a2400!important;background:linear-gradient(#fff2c0,#ffc23a)!important}.slgo small{font-size:11px}.slau{margin:5px 0 8px}.slau.on{background:#f0406a!important;color:#fff!important}#pelem .btn:disabled{opacity:.45;cursor:default}
+.sltab{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-bottom:7px}.sltab div{display:flex;align-items:center;gap:5px;padding:3px 5px;border-radius:7px;background:rgba(255,255,255,.05);font-size:10px}.sltab .on{background:rgba(255,210,94,.35)}.sltab img{width:16px;height:16px;image-rendering:pixelated}.sltab b{flex:1;white-space:nowrap}.sltab small{color:var(--sub);font-size:9px}
 </style>
 </head>
 <body>
@@ -522,7 +528,7 @@ body.raid #mid{visibility:hidden}body.raid #pips .bossbar{display:none}
       <div id="goldbox" class="glass"><span class="coin"></span><b id="gold">0</b></div>
       <button id="rankbtn" class="tbtn glass" title="フレンドランキング"><svg viewBox="0 0 16 16"><path d="M4 1h8v2h3v2.5A3.5 3.5 0 0 1 11.7 9 4 4 0 0 1 9 11.2V13h2.5v2h-7v-2H7v-1.8A4 4 0 0 1 4.3 9 3.5 3.5 0 0 1 1 5.5V3h3zm8 3.5v3a2 2 0 0 0 1.5-2V4.5zM4 4.5H2.5v1a2 2 0 0 0 1.5 2z"/></svg></button>
       <button id="partybtn" class="tbtn glass" title="キャラクター・グループ"><svg viewBox="0 0 16 16"><path d="M5.5 7.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5zm6 .5a2 2 0 1 1 0-4 2 2 0 0 1 0 4zM1 13c0-2.5 2-4 4.5-4S10 10.5 10 13v1H1zm10 1v-1c0-1.3-.4-2.4-1.1-3.2.5-.2 1-.3 1.6-.3 2 0 3.5 1.2 3.5 3.3V14z"/></svg></button>
-      <button id="elbtn" class="tbtn glass" title="属性（キャラに付ける・強化する）"><span>✦</span></button>
+      <button id="elbtn" class="tbtn glass" title="魔石スロット（ゴールドで回す）"><svg viewBox="0 0 16 16"><path d="M1 3h11.5v10H1zM2.5 5v6h2.3V5zm3.1 0v6h2.3V5zm3.1 0v6H11V5zM13.3 6V4a1.3 1.3 0 1 1 1.2 0v4.5h-1.2z" fill-rule="evenodd"/></svg></button>
       <button id="runebtn" class="tbtn glass" title="ルーン（ゴールドで永続強化）"><span>ᚱ</span></button>
       <button id="chatbtn" class="tbtn glass" title="チャット・みんなの声"><svg viewBox="0 0 16 16"><path d="M2 3h12v8H7l-3 3v-3H2z"/></svg><i id="chatbadge" style="display:none"></i></button>
       <button id="vilbtn" class="tbtn glass" title="村（施設を建てる）"><svg viewBox="0 0 16 16"><path d="M8 1.5 1 7.5h2V14h4v-4h2v4h4V7.5h2z"/></svg></button>
@@ -583,7 +589,7 @@ function fmt(n) { return Math.floor(n).toLocaleString('en-US'); }   // every dig
 function fmtPix(n) { return '' + Math.floor(n); }
 
 /* ---------- bridge to the macOS shell ---------- */
-const GAME_VERSION = '1.20.2', GAME_BUILD = 230;
+const GAME_VERSION = '1.21.0', GAME_BUILD = 231;
 const NATIVE = !!window.__DH_NATIVE || Q.has('nativeTest');
 if (window.__DH_OS === 'win') document.addEventListener('DOMContentLoaded', () => { const g = document.getElementById('grip'); if (g) g.title = 'ドラッグで移動／ダブルクリックでタスクバーの上に戻す'; });
 // page -> mac: the shell polls document.title. Keep the title short: big payloads (saves) are cut into chunks
@@ -834,7 +840,7 @@ const hpMem = {};   // HP left on heroes who were swapped out
 function rebuildParty() {
   const prev = {}; party.forEach(m => { prev[m.key] = m; if (m.local && m.st) hpMem[m.cls] = m.down ? 0 : m.hp / m.st.maxHp; });
   const list = [];
-  for (const cls of localClasses()) list.push({ key: 'L:' + cls, cls, st: statsFor(cls), gr: gearRar(heroData(cls).gear), name: pName(), local: true, el: heroData(cls).el || null });
+  for (const cls of localClasses()) list.push({ key: 'L:' + cls, cls, st: statsFor(cls), gr: gearRar(heroData(cls).gear), name: pName(), local: true });
   if (grp.active) for (const pr of Object.values(grp.peers)) (pr.heroes || []).slice(0, perPlayer()).forEach((h, j) => { if (h && CLASSES[h.cls] && h.st) list.push({ key: 'R:' + pr.pid + ':' + j, cls: h.cls, st: h.st, gr: h.gr || {}, name: pr.name || 'なかま', remote: true, lv: pr.lv }); });
   list.sort((a, b) => (MELEE[CLASSES[a.cls].type] ? 0 : 1) - (MELEE[CLASSES[b.cls].type] ? 0 : 1));
   party = list.map((d, i) => {
@@ -1937,7 +1943,7 @@ function spawnEnemy() {
     k: def.k, c: def.c, boss, name: def.name, x: Math.max(camX + IW + 8, last + 16 + rnd(12)), y: GROUND,
     elite, slamT: 3.5, max: 7 * Math.pow(1.145, t) * hpM * (FOE[def.k] || [1])[0], hp: 0,
     atk: 1.45 * Math.pow(1.122, t) * atkM * Math.min(1, .6 + t * .06), spd: (FOE[def.k] || [1, 9])[1],
-    cd: 1, lunge: 0, flash: 0, dying: 0, kb: 0, seed: rnd(10), walk: 0, hopT: 0, hb: 0, el: T0 ? (T0.el || null) : regionElem()
+    cd: 1, lunge: 0, flash: 0, dying: 0, kb: 0, seed: rnd(10), walk: 0, hopT: 0, hb: 0
   });
   if (T0) { const e0 = enemies[enemies.length - 1]; e0.max *= .6; e0.hp = e0.max; if (T0.atkMul) e0.atk *= T0.atkMul; }
   const e = enemies[enemies.length - 1]; e.hp = e.max; spawned++;
@@ -1949,7 +1955,7 @@ function damageEnemy(e, m, mult, opt = {}) {
   if (!e || e.dying) return;
   const owner = m.remote ? m.key.split(':')[1] : 'me';
   if (grp.active && Object.keys(grp.peers).length) { if (T - chain.t < 1.3) { if (owner !== chain.o) chain.n++; } else chain.n = 0; chain.t = T; chain.o = owner; }
-  const st = m.st, crit = Math.random() < st.crit; let dmg = st.atk * atkBuff() * itemAtk() * elemMult(m.el, e.el) * (G.trial ? trialDef().mult(m) : 1) * mult * rnd(.9, 1.1) * (crit ? st.critMul : 1) * (1 + Math.min(.2, chain.n * .01));
+  const st = m.st, crit = Math.random() < st.crit; let dmg = st.atk * atkBuff() * itemAtk() * (G.trial ? trialDef().mult(m) : 1) * mult * rnd(.9, 1.1) * (crit ? st.critMul : 1) * (1 + Math.min(.2, chain.n * .01));
   if (st.ls && !m.down) m.hp = Math.min(st.maxHp, m.hp + dmg * st.ls);
   if (e.boss) dmg *= 1 + runeVal('boss');
   if (e.raid) raidHit(dmg); else e.hp -= dmg; e.flash = 1; e.kb = opt.kb !== undefined ? opt.kb : (crit ? 4 : 2);
@@ -1973,10 +1979,8 @@ function killEnemy(e) {
   if (e.boss) { shake = .5; flashT = .25; }
 }
 function rollRarity(boss) { const rb = runeVal('rare'); if (boss) { const x = Math.random() + rb * 3; return x > .95 ? 5 : x > .5 ? 4 : 3; } const r = Math.random() + Math.min(.08, G.loop * .03 + G.region * .01) + rb; return r > .997 ? 3 : r > .965 ? 2 : r > .8 ? 1 : 0; }
-function elemRes(m, el) { return el ? 1.5 * (1 - .05 * elv(el)) * (m.el === el ? .7 : 1) : 1; }   // elemental hits: 1.5x, less with that element's level, less again if you carry it
-function hurtMember(m, d, el) {
-  if (m.down) return; d *= itemDef() * (hero.guardT > 0 ? .5 : 1) * elemRes(m, el);
-  if (el && ELEM[el]) burst(hero.x - m.off, GROUND - 9, 7, ELEM[el].c, 30);
+function hurtMember(m, d) {
+  if (m.down) return; d *= itemDef() * (hero.guardT > 0 ? .5 : 1);
   m.hp -= d; m.hurt = .25;
   pops.push({ x: hero.x - m.off + 1, y: GROUND - 28, t: 0, s: '-' + fmtPix(d), c: '#ff7a95' });
   burst(hero.x - m.off, GROUND - 7, 5, '#ff7a95', 25);
@@ -2042,7 +2046,7 @@ function stageClear() {
   G.stage++;
   if (G.stage > 10) {
     G.stage = 1; G.region++;
-    if (G.region >= REGIONS.length) { G.region = 0; if (G.loop < DMAX) { G.loop++; toast('難易度 ' + diffTag(G.loop) + ' が解放！ 魔物がさらに強くなった' + (G.loop === 1 ? '（ここから<b>属性</b>が登場）' : ''), DIFFS[G.loop].c); } else { G.region = REGIONS.length - 1; G.stage = 10; } }
+    if (G.region >= REGIONS.length) { G.region = 0; if (G.loop < DMAX) { G.loop++; toast('難易度 ' + diffTag(G.loop) + ' が解放！ 魔物がさらに強くなった', DIFFS[G.loop].c); } else { G.region = REGIONS.length - 1; G.stage = 10; } }
     fadeTo = G.region; fade = 0.001;
   }
   if (isBoss() && !useStone()) needStone();
@@ -2051,7 +2055,7 @@ function stageClear() {
   save(); updHud(true);
 }
 function chapterTitle() {
-  $('tsub').textContent = 'CHAPTER ' + ROMAN[G.region] + '  ·  ' + DIFFS[G.loop].n + (regionElem() ? '  ·  ' + ELEM[regionElem()].n + '属性' : '') + '  ·  ' + REG.en;
+  $('tsub').textContent = 'CHAPTER ' + ROMAN[G.region] + '  ·  ' + DIFFS[G.loop].n + '  ·  ' + REG.en;
   $('tmain').textContent = REG.name;
   const t = $('title'); t.classList.remove('show'); void t.offsetWidth; t.classList.add('show');
 }
@@ -2063,7 +2067,7 @@ function openChest(ch) {
   if (it.r >= 4) rareHype(it, ch.x);
   gainItem(it, true);
 }
-function itemHtml(it) { return '<span style="color:' + RARITY[it.r].c + '">【' + RARITY[it.r].n + '】' + itemName(it) + (it.lv ? ' +' + it.lv : '') + '</span>' + (it.el ? ' <b style="color:' + ELEM[it.el].c + '">[' + ELEM[it.el].n + ']</b>' : ''); }
+function itemHtml(it) { return '<span style="color:' + RARITY[it.r].c + '">【' + RARITY[it.r].n + '】' + itemName(it) + (it.lv ? ' +' + it.lv : '') + '</span>'; }
 function bestOwner(it) {
   let best = null, gain = 1.0001;
   for (const cls of localClasses()) { const cur = statsFor(cls).power, g = powerWith(it, cls) / cur; if (g > gain) { gain = g; best = cls; } }
@@ -2291,12 +2295,12 @@ function update(dt) {
       e.slamT -= dt;
       if (e.slamT <= 0) {
         e.slamT = 4.5; shake = .45; flashT = .15;
-        for (const m of party) if (!m.down) hurtMember(m, e.atk * .55, e.el);
+        for (const m of party) if (!m.down) hurtMember(m, e.atk * .55);
         for (let i = 0; i < 26; i++) parts.push({ x: e.x - rnd(60), y: GROUND - 1, vx: rnd(-30, 10), vy: -rnd(15, 45), life: .6, max: .6, col: e.c, g: 90 });
         toast('<b style="color:#ff7a95">' + e.name + '</b> の全体攻撃！', '#ff5c7f');
       }
     }
-    if (e.lunge > 0) { e.lunge -= dt; if (!e.hb && e.lunge < .15) { e.hb = 1; const t2 = party.find(m => !m.down); if (t2 && e.x - (hero.x - t2.off) < (e.boss ? 30 : 19) + (e.stop || 0)) hurtMember(t2, e.atk * rnd(.85, 1.15), e.el); } }
+    if (e.lunge > 0) { e.lunge -= dt; if (!e.hb && e.lunge < .15) { e.hb = 1; const t2 = party.find(m => !m.down); if (t2 && e.x - (hero.x - t2.off) < (e.boss ? 30 : 19) + (e.stop || 0)) hurtMember(t2, e.atk * rnd(.85, 1.15)); } }
   }
   enemies = enemies.filter(e => !(e.dying > .45) && !e.gone);
   // chests
@@ -2357,7 +2361,6 @@ function render() {
     if (e.elite && !e.dying) { R(ctx, x - 1, topY - 3, 3, 1, '#ffd25e'); R(ctx, x, topY - 4, 1, 1, '#fff2b8'); }
     if (e.elite && !e.dying) glow(x, GROUND - 8, 12, '#ffd25e', .3 + .15 * Math.sin(T * 6));
     // hp bar
-    if (e.el && !e.dying) { const ec = ELEM[e.el].c, ey = topY - (e.boss ? 4 : e.elite ? 11 : 7); R(ctx, x, ey - 1, 1, 1, ec); R(ctx, x - 1, ey, 3, 1, ec); R(ctx, x, ey + 1, 1, 1, ec); }
     if (!e.dying && !e.boss && e.hp < e.max) { const w = e.elite ? 14 : 10, hy = topY - (e.elite ? 7 : 3); R(ctx, x - w / 2 - 1, hy - 1, w + 2, 3, '#12071f'); R(ctx, x - w / 2, hy, w, 1, '#3a1830'); R(ctx, x - w / 2, hy, Math.max(1, Math.round(w * e.hp / e.max)), 1, e.elite ? '#ffd25e' : '#ff8fa8'); }
   }
   if (arena.on) arenaRender(); else {
@@ -2435,7 +2438,7 @@ function updHud(force) {
   const gc = $('grpchip'); if (gc) { gc.style.display = grp.active ? '' : 'none'; gc.innerHTML = grp.active ? '<i class="gdot ' + grp.status + '"></i>' + (Object.keys(grp.peers).length + 1) + '人' : ''; }
   $('xpb').style.width = (lh.xp / xpNeed(lh.lv) * 100).toFixed(1) + '%';
   $('region').textContent = REG.name;
-  $('stage').innerHTML = G.trial ? '<b style="color:' + trialDef().c + '">試練</b> ' + trialDef().n : (G.loop ? diffTag(G.loop, true) + ' ' : '') + (G.region + 1) + '-' + G.stage + (regionElem() ? ' <span style="color:' + ELEM[regionElem()].c + '">' + ELEM[regionElem()].n + '</span>' : '');
+  $('stage').innerHTML = G.trial ? '<b style="color:' + trialDef().c + '">試練</b> ' + trialDef().n : (G.loop ? diffTag(G.loop, true) + ' ' : '') + (G.region + 1) + '-' + G.stage;
   const pips = $('pips'); let h = '';
   const bz = enemies.find(e => e.boss && !e.dying);
   if (isBoss()) h = bz ? '<i class="bossbar"><i style="width:' + (Math.max(0, bz.hp / bz.max) * 100).toFixed(1) + '%"></i></i>' : '<b class="boss' + (killed ? ' on' : '') + '"></b>'; else { const wc = waveCount(); h += '<small class="wv">WAVE ' + Math.max(1, wave) + '/' + wc + '</small>'; for (let i = 0; i < wc; i++) h += '<b class="' + (i < wave - 1 || (i === wave - 1 && !enemies.some(e => !e.dying) && waveLeft <= 0) ? 'on' : i === wave - 1 ? 'cur' : '') + '"></b>'; }
@@ -2808,7 +2811,6 @@ function renderParty() {
       else h += '<div class="pslot">空き<small>左から選ぶ</small></div>';
     }
     h += '</div><div class="fhint" style="text-align:left">・キャラを押すと出し入れできます<br>・近接職（騎士・双剣士・鉄槌士）が前、遠距離職は後ろに下がります<br>・装備はキャラごとに別々です（バッグ画面で切り替え）</div>';
-    h += '<div class="fhint" style="text-align:left;margin-top:6px">属性はバーの <b style="color:#7ff4ff">✦</b> ボタンから選べます</div>';
 
   } else {
     const nm = G.name || '';
@@ -2838,8 +2840,7 @@ $('pparty').addEventListener('mousedown', e => { if (NATIVE && e.target.tagName 
 $('pparty').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'gcode') { const b = document.querySelector('[data-g=join]'); if (b) b.click(); } });
 $('pparty').addEventListener('click', e => {
   { const b = e.target.closest('[data-el],[data-elv]');
-    if (b && b.dataset.el) { const [c, k] = b.dataset.el.split(':'); heroData(c).el = k === 'none' ? null : k; rebuildParty(); save(); renderParty(); toast(CLASSES[c].n + ' の属性を ' + (k === 'none' ? 'なし' : elemTag(k)) + ' にしました', k === 'none' ? '#9b8cff' : ELEM[k].c); return; }
-    if (b && b.dataset.elv) { const k = b.dataset.elv, lv = elv(k), c = elvCost(lv); if (lv >= ELV_MAX || inv('spirit') < c) return; addInv('spirit', -c); G.elv = G.elv || {}; G.elv[k] = lv + 1; save(); renderParty(); toast(elemTag(k) + '属性が Lv' + (lv + 1) + ' になった', ELEM[k].c); return; } }
+    }
   const t = e.target.closest('[data-cls].ccard,[data-mode],[data-g]'); if (!t) return;
   if (t.dataset.mode) { partyMode = t.dataset.mode; return renderParty(); }
   const mode = partyMode || (grp.active ? 'group' : 'solo');
@@ -2874,7 +2875,7 @@ function renderMap() {
     const sun = R0.cel.kind !== 'none' ? '<i class="sun" style="left:' + Math.max(58, Math.round(R0.cel.x * 100)) + '%;top:30px;background:' + R0.cel.col + ';color:' + R0.cel.col + '"></i>' : '';
     h += '<div class="chap' + (open ? '' : ' lock') + (mapSel === r ? ' sel' : '') + '" data-ch="' + r + '"><div class="bg" style="background:linear-gradient(' + R0.sky.join(',') + ')"></div>' + sun +
       '<div class="hill" style="background:' + R0.far + '"></div><div class="gr" style="background:linear-gradient(' + R0.grass + ' 0 2px,' + R0.dirt + ' 2px)"></div>' +
-      '<div class="tx"><small>CHAPTER ' + ROMAN[r] + (LP ? ' · <span style="color:' + ELEM[REG_ELEM[r]].c + '">' + ELEM[REG_ELEM[r]].n + '属性</span>' : '') + '</small><b>' + R0.name + '</b></div>' + (open ? '<span class="pg">' + (stones(LP, r) ? '💎' + stones(LP, r) + '　' : '') + Math.min(10, cnt) + ' / 10</span>' : '<span class="lk">🔒</span>') + (G.region === r && G.loop === LP ? '<span class="here">いまここ</span>' : '') + '</div>';
+      '<div class="tx"><small>CHAPTER ' + ROMAN[r] + '' + '</small><b>' + R0.name + '</b></div>' + (open ? '<span class="pg">' + (stones(LP, r) ? '💎' + stones(LP, r) + '　' : '') + Math.min(10, cnt) + ' / 10</span>' : '<span class="lk">🔒</span>') + (G.region === r && G.loop === LP ? '<span class="here">いまここ</span>' : '') + '</div>';
   });
   h += '</div><div class="maprow"><div class="stages">';
   for (let st = 1; st <= 10; st++) {
@@ -2987,27 +2988,115 @@ $('rankbtn').addEventListener('click', () => setPanel(!(panelOpen && panelPage =
 $('runebtn').addEventListener('click', () => setPanel(!(panelOpen && panelPage === 'rune'), 'rune'));
 $('adminbtn').addEventListener('click', () => { $('uipop').classList.remove('on'); if (isAdmin()) return setPanel(true, 'admin'); if (NATIVE) native({ t: 'prompt', kind: 'admin', label: '管理者パスワード', value: '' }); else { const v = prompt('管理者パスワード'); if (v != null) adminLogin(v); } });
 $('elbtn').addEventListener('click', () => setPanel(!(panelOpen && panelPage === 'elem'), 'elem'));
-const EGLY = { fire: '炎', water: '水', wind: '風', light: '光', dark: '闇' };
-function renderElem() {
-  if (!panelOpen || panelPage !== 'elem') return;
-  let h = '<div class="pcol"><div class="ph"><b>属性</b><span>精霊の欠片で強化。強化すると有利な敵へのダメージと、その属性の攻撃への耐性が上がる</span></div><div class="ecards">';
-  for (const k of EKEYS) {
-    const lv = elv(k), mx = lv >= ELV_MAX, c = elvCost(lv), can = !mx && inv('spirit') >= c, E = ELEM[k];
-    h += '<div class="ecard' + (mx ? ' max' : can ? '' : ' no') + '" style="--ec:' + E.c + '"' + (mx ? '' : ' data-elv="' + k + '"') + '><span class="eg">' + E.n + '</span><i class="rlv">Lv' + lv + '/' + ELV_MAX + '</i><b>' + E.n + '属性</b>' +
-      '<small>有利な敵に ×' + (1.4 + .06 * lv).toFixed(2) + (mx ? '' : ' → ×' + (1.4 + .06 * (lv + 1)).toFixed(2)) + '</small><small>' + E.n + 'の攻撃 被ダメ ×' + (1.5 * (1 - .05 * lv)).toFixed(2) + (mx ? '' : ' → ×' + (1.5 * (1 - .05 * (lv + 1))).toFixed(2)) + '</small>' +
-      '<span class="rc">' + (mx ? 'MAX' : '<img src="' + itemIcon('spirit') + '" class="ii">' + c) + '</span><em>' + E.n + 'に強い：' + (Object.keys(BEATS).filter(x => BEATS[x] === k).map(x => ELEM[x].n).join('') || '−') + '　' + E.n + 'が強い：' + ELEM[BEATS[k]].n + '</em></div>';
+/* ===================== slot: spend gold, win 魔石. No link to battle. The price follows your best stage and rises with every spin of the day ===================== */
+const SLOT_ART = {
+  seven: ['................','.kkkkkkkkkkkkk..','.kWWWWWWWWWWWk..','.kWRRRRRRRRRWk..','.kWRRRRRRRRRWk..','.kWWWWWWRRRRWk..','.kkkkkkWRRRWk...','......kWRRRWk...','.....kWRRRWk....','.....kWRRRWk....','....kWRRRWk.....','....kWRRRWk.....','....kWDDDWk.....','....kWWWWWk.....','....kkkkkkk.....','................'],
+  gem: ['................','....kkkkkkkk....','...kWWLLLLMMk...','..kWWLLLLMMMDk..','.kWWLLLLLMMMDDk.','.kkkkkkkkkkkkkk.','.kLLWLLLLMMMDDk.','..kLWLLLLMMDDk..','..kLLWLLLMMDDk..','...kLWLLMMDDk...','....kLWLMMDk....','.....kLLMDk.....','......kLDk......','.......kk.......','................','................'],
+  crown: ['................','................','.kk....kk....kk.','kWLk..kWLk..kWLk','kLMk..kLMk..kLMk','.kLk.kLLLMk.kMk.','.kLLkLLLLMMkMMk.','.kLWLLLWLMMMMDk.','.kLWLLLWLMMMMDk.','.kLLLRLLLMRMMDk.','.kLLLLLLLMMMMDk.','.kkkkkkkkkkkkkk.','.kWLLLLLMMMMMDk.','.kkkkkkkkkkkkkk.','................','................'],
+  clover: ['................','...kkk..kkk.....','..kLLMkkLLMk....','.kLWLMMLWLMMk...','.kLLLMMLLLMMk...','..kLMMMMMMMk....','.kkMMMDDMMMkk...','kLLMMDDDDMLLMk..','kLWLMMDDMLWLMMk.','kLLLMMkkMLLLMMk.','.kMMMk.kkMMMMk..','..kkk..kDkkkk...','........kDk.....','.........kDk....','..........kk....','................'],
+  cherry: ['..........kkk...','........kkGGGk..','.......kGkkGGGk.','......kGk.kkkk..','.....kGkGk......','....kGk.kGk.....','...kGk...kGk....','..kkk....kGkk...','.kLLMk..kkLLMk..','kLWLMMkkLWLLMMk.','kLLLMMkkLLLLMMk.','kLLMMDkkLLLMMDk.','kMMMDDkkMMMMDDk.','.kMDDk..kMMDDk..','..kkk....kkkk...','................'],
+  again: ['................','.....kkkkkk.....','...kkLLLLLLkk.k.','..kLLLkkkkLLLkLk','..kLLk....kkLLLk','.kLLk......kLLLk','.kLLk.....kLLLLk','.kkk.......kkkk.','.kkkk.......kkk.','kMMMMk.....kMMk.','kMMMk......kMMk.','kMMMkk....kMMk..','kMkMMMkkkkMMMk..','.k.kkMMMMMMkk...','.....kkkkkk.....','................'] };
+const SLOT_PAL = { seven: ['#5a1010', '#ffe08a', '#ffc23a', '#c81e3a', '#ff3355'], gem: ['#2a1050', '#dcb8ff', '#a45cff', '#6a2ad0', '#ff5c7a'], crown: ['#4a2a08', '#ffe27a', '#ffb52e', '#d07a14', '#ff4d6d'], clover: ['#0c3a20', '#9bf59a', '#3fce62', '#1d8a42', '#ff4d6d'], cherry: ['#4a0a1c', '#ff8aa8', '#f0406a', '#b01a44', '#ff4d6d'], again: ['#0c2a50', '#9fe0ff', '#4aa8ff', '#1d62c0', '#ff4d6d'] };
+const SLOT_PAY = [   // chance per spin and 魔石 won
+  { k: 'seven', n: '777', p: .003, w: 100 }, { k: 'gem', n: '魔石', p: .01, w: 30 }, { k: 'crown', n: '王冠', p: .03, w: 10 },
+  { k: 'clover', n: 'クローバー', p: .07, w: 5 }, { k: 'cherry', n: 'チェリー', p: .14, w: 2 }, { k: 'again', n: 'もう1回', p: .12, w: 0 }];
+const SLOT_PITY = 400, SLOT_KEYS = SLOT_PAY.map(x => x.k);
+const SLOT_STRIP = [['cherry', 'again', 'clover', 'cherry', 'crown', 'again', 'cherry', 'gem', 'clover', 'cherry', 'seven', 'again'], ['again', 'cherry', 'crown', 'clover', 'cherry', 'seven', 'again', 'cherry', 'clover', 'gem', 'cherry', 'crown'], ['clover', 'cherry', 'again', 'gem', 'cherry', 'clover', 'crown', 'cherry', 'again', 'seven', 'cherry', 'clover']];
+function slotSt() {
+  const z = G.slot || (G.slot = { n: 0, free: 0, pity: 0, tot: 0, won: 0 }); if (z.day !== todayKey()) { z.day = todayKey(); z.n = 0; z.daily = 1; } return z;
+}
+const slotFree = () => { const z = slotSt(); return (z.daily || 0) + (z.free || 0); };
+const slotCost = () => Math.max(20, Math.round(40 * goldOf(G.best || 0) * Math.pow(1.08, slotSt().n)));
+function slotDraw() {   // returns { win, reels:[k,k,k] }
+  const z = slotSt(); let r = Math.random(), hit = null;
+  if ((z.pity || 0) >= SLOT_PITY) hit = SLOT_PAY[0]; else for (const x of SLOT_PAY) { if (r < x.p) { hit = x; break; } r -= x.p; }
+  z.pity = hit && hit.k === 'seven' ? 0 : (z.pity || 0) + 1;
+  if (hit) return { hit, reels: [hit.k, hit.k, hit.k] };
+  const pick = () => SLOT_KEYS[Math.floor(Math.random() * SLOT_KEYS.length)], a = pick(); let b = Math.random() < .3 ? a : pick(), c = pick(); while (a === b && c === a) c = pick();
+  return { hit: null, reels: [a, b, c] };
+}
+const sl = { run: 0, pos: [10, 5, 9], reel: [null, null, null], t: 0, res: null, auto: false, show: null, win: null, winT: 0, fx: [], raf: 0, last: 0, msg: '', wait: 0 };
+const SLW = 208, SLH = 90, slotCache = {};
+function slotIcon(k) {
+  if (slotCache[k]) return slotCache[k]; const c = document.createElement('canvas'); c.width = c.height = 16; const x = c.getContext('2d'), [kk, L, M, D, R2] = SLOT_PAL[k], pal = { k: kk, L, M, D, W: '#ffffff', R: k === 'seven' ? '#ff3355' : R2, G: '#4ac46a' }; if (k === 'seven') pal.W = '#ffe08a';
+  SLOT_ART[k].forEach((row, y) => [...row].forEach((ch, i) => { if (pal[ch]) { x.fillStyle = pal[ch]; x.fillRect(i, y, 1, 1); } })); return (slotCache[k] = c);
+}
+function slotSpin() {
+  if (sl.run || busy) return; const z = slotSt(), cost = slotCost();
+  if (z.daily) z.daily--; else if (z.free) z.free--; else { if (G.gold < cost) { sl.auto = false; slotSide(); return toast('ゴールドが足りません（1回 ' + fmtG(cost) + ' G）', '#ff8fa8'); } G.gold -= cost; z.n++; }
+  sl.show = inv('core'); const res = slotDraw(); z.tot++; if (res.hit) { if (res.hit.k === 'again') z.free++; else { addInv('core', res.hit.w); z.won += res.hit.w; } }
+  save(); updHud(true); sl.res = res; sl.run = 1; sl.t = 0; sl.win = null; sl.msg = '';
+  const reach = res.reels[0] === res.reels[1], q = sl.auto ? .7 : 1; sl.reach = reach && res.reels[0] !== 'again';
+  sl.stopAt = [.55 * q, .95 * q, sl.reach ? (['seven', 'gem', 'crown'].includes(res.reels[0]) ? 3.3 : 2.2) : 1.35 * q]; sl.reel = [null, null, null]; slotSide();
+}
+function slotEnd() {
+  sl.run = 0; sl.show = null; const h = sl.res.hit; sl.wait = h ? (h.w >= 10 ? 2.6 : 1.3) : .45;
+  if (h) {
+    sl.win = h; sl.winT = 0; const n = Math.min(60, 8 + h.w * 1.4), c = SLOT_PAL[h.w ? 'gem' : 'again'];
+    for (let i = 0; i < n; i++) sl.fx.push({ x: SLW / 2 - 8 + rnd(-50, 50), y: 46, vx: rnd(-55, 55), vy: -rnd(30, 95), t: 0, k: h.w ? 1 : 0, c: c[1 + i % 3] });
+    sl.msg = h.w ? '<b>魔石 +' + h.w + '</b>' : '<b>もう1回！</b>';
+    if (h.w >= 10) toast('🎰 <b>' + h.n + '</b> がそろった！ 魔石 +' + h.w, '#d9b8ff');
+    if (h.k === 'seven') { hype('777 !!', '魔石 +' + h.w, '#ffd23a', true); flashT = .3; shake = .5; }
   }
-  h += '</div></div><div class="pcol" style="padding-left:12px;border-left:1px solid rgba(255,255,255,.07)">';
-  h += '<div class="ph"><b style="font-size:12px">キャラに付ける</b><span><img src="' + itemIcon('spirit') + '" class="ii">精霊の欠片 <b style="color:#7ff4ff">' + inv('spirit') + '</b></span></div><div class="elrows">' + localClasses().map(c => '<div class="elrow"><span>' + CLASSES[c].n + '</span>' + ['none'].concat(EKEYS).map(k => '<button class="elb' + ((heroData(c).el || 'none') === k ? ' on' : '') + '" data-el="' + c + ':' + k + '" style="--ec:' + (k === 'none' ? '#888' : ELEM[k].c) + '" title="' + (k === 'none' ? '属性なし' : ELEM[k].n + '属性') + '">' + (k === 'none' ? '−' : ELEM[k].n) + '</button>').join('') + '</div>').join('') + '</div>';
-  h += '<div class="fhint" style="text-align:left;margin-top:8px">・相性：<b style="color:#4fb3ff">水</b>→<b style="color:#ff6a3d">火</b>→<b style="color:#6fe08a">風</b>→<b style="color:#4fb3ff">水</b>、<b style="color:#fff2a0">光</b>⇔<b style="color:#b46cff">闇</b><br>・ハードから敵が属性を持ち、属性の攻撃をしてくる（耐性がないと1.5倍のダメージ）<br>・敵と同じ属性を付けたキャラは、その攻撃を少し軽減<br>・精霊の欠片は敵がまれに落とす（属性持ち・ボスほど多い）</div></div>';
-  $('pelem').innerHTML = h;
+  slotSide();
+}
+function slotTick(dt) {
+  sl.winT += dt; for (const f of sl.fx) { f.t += dt; f.vy += 190 * dt; f.x += f.vx * dt; f.y += f.vy * dt; if (f.y > 80 && f.vy > 0) { f.y = 80; f.vy *= -.35; f.vx *= .7; } } sl.fx = sl.fx.filter(f => f.t < 1.7);
+  if (!sl.run) { if (sl.auto) { sl.wait -= dt; if (sl.wait <= 0) slotSpin(); } return; }
+  sl.t += dt; let done = 0;
+  for (let i = 0; i < 3; i++) {
+    const slow = i === 2 && sl.reach && sl.t > sl.stopAt[1] + .3, N = 12;
+    if (sl.t < sl.stopAt[i]) { sl.pos[i] -= dt * (slow ? 9 : 26); continue; }
+    if (!sl.reel[i]) { const S0 = SLOT_STRIP[i], from = sl.pos[i], c = []; S0.forEach((k, j) => { if (k === sl.res.reels[i]) c.push(j); }); let to = Math.floor(from) - 2; while (!c.includes(((to % N) + N) % N)) to--; sl.reel[i] = { from, to, t: 0, d: slow ? .6 : .3 }; }
+    const r = sl.reel[i]; r.t += dt; const u = Math.min(1, r.t / r.d), s = 1.3, e = 1 + (s + 1) * Math.pow(u - 1, 3) + s * Math.pow(u - 1, 2); sl.pos[i] = r.from + (r.to - r.from) * e; if (u >= 1) { sl.pos[i] = r.to; done++; if (!r.hit) { r.hit = 1; sl.kick = .12; } }
+  }
+  if (done === 3) slotEnd();
+}
+function slotPaint() {
+  const cvs = $('slotcv'); if (!cvs) return; const c = cvs.getContext('2d'), P = (x, y, w, h, col) => { c.fillStyle = col; c.fillRect(Math.round(x), Math.round(y), w, h); };
+  c.clearRect(0, 0, SLW, SLH); const now = performance.now() / 1000, W3 = sl.win && sl.winT < 2.6, reach = sl.run && sl.reach && sl.reel[1] && sl.reel[1].hit, big = W3 && sl.win.w >= 10;
+  // cabinet
+  P(4, 2, 184, 86, '#150824'); P(2, 4, 188, 82, '#150824'); P(4, 4, 184, 82, '#7a2a4e'); P(4, 4, 184, 3, '#d0587c'); P(4, 83, 184, 3, '#451228'); P(4, 7, 2, 76, '#a83c62'); P(186, 7, 2, 76, '#551832');
+  P(14, 11, 164, 68, '#2a0f1e'); P(15, 12, 162, 66, '#ffcf5e'); P(15, 12, 162, 1, '#fff2c0'); P(15, 77, 162, 1, '#a8691c'); P(17, 14, 158, 62, '#1b0b18');
+  // lamps
+  for (let i = 0; i < 40; i++) { const top = i < 20, x = 8 + (i % 20) * 9.2, y = top ? 8 : 81, ph = top ? i : 39 - i, on = big ? (Math.floor(now * 14) + ph) % 2 : reach ? Math.floor(now * 9) % 2 : (Math.floor(now * 5) + ph) % 5 === 0; P(x, y, 2, 2, on ? (reach ? '#ff5c6a' : big ? ['#ffe08a', '#7ff4ff', '#ff8ee0'][ph % 3] : '#ffe9a8') : '#4a1a30'); }
+  // reels
+  for (let i = 0; i < 3; i++) {
+    const x = 20 + i * 52, w = 48; P(x, 15, w, 60, '#efe6f6'); c.save(); c.beginPath(); c.rect(x, 15, w, 60); c.clip();
+    const p = sl.pos[i], b = Math.floor(p), f = p - b, spin = sl.run && !sl.reel[i] && !(i === 2 && reach);
+    for (let j = -2; j <= 2; j++) { const k = SLOT_STRIP[i][(((b + j) % 12) + 12) % 12], y = 45 + (j - f) * 23 - 8, lit = W3 && !sl.run && j === 0 && Math.floor(sl.winT * 8) % 2 === 0; if (spin) { c.globalAlpha = .28; c.drawImage(slotIcon(k), x + 16, y - 6); c.drawImage(slotIcon(k), x + 16, y + 6); c.globalAlpha = .55; } if (lit) { P(x + 1, y - 3, w - 2, 22, '#ffe9a0'); } const z = lit && sl.win.w >= 5 ? 1 : 0; c.drawImage(slotIcon(k), x + 16 - z, y - z, 16 + z * 2, 16 + z * 2); c.globalAlpha = 1; }
+    c.restore(); for (let q = 0; q < 14; q++) { c.globalAlpha = .5 * (1 - q / 14); P(x, 15 + q, w, 1, '#2a1040'); P(x, 74 - q, w, 1, '#2a1040'); } c.globalAlpha = 1; P(x, 15, 1, 60, '#b8a4cc'); P(x + w - 1, 15, 1, 60, '#b8a4cc'); if (i < 2) P(x + w, 14, 4, 62, '#3a1830');
+  }
+  const pl = reach ? (Math.floor(now * 9) % 2 ? '#ff5c6a' : '#ffb0b8') : W3 ? '#ffd23a' : '#c8547a'; P(18, 33, 156, 1, pl); P(18, 56, 156, 1, pl); for (let q = 0; q < 4; q++) { P(15 + q, 41 + q, 1, 8 - q * 2, '#ffd23a'); P(176 - q, 41 + q, 1, 8 - q * 2, '#ffd23a'); }
+  // lever
+  const d = sl.run && sl.t < .35 ? Math.sin(sl.t / .35 * 3.14) : 0, ly = 22 + d * 34; P(190, 44, 6, 14, '#5c4a70'); P(191, 45, 2, 12, '#8d78a8'); P(197, Math.min(ly, 50), 3, Math.abs(50 - ly) + 2, '#b9a8d0'); P(196, 48, 4, 5, '#5c4a70'); P(194, ly - 5, 9, 8, '#6a0f26'); P(195, ly - 6, 7, 10, '#6a0f26'); P(195, ly - 5, 7, 8, '#f0406a'); P(196, ly - 4, 2, 2, '#ffd0dc');
+  for (const f of sl.fx) { c.globalAlpha = Math.min(1, (1.7 - f.t) * 2.5); if (f.k) { P(f.x - 1, f.y - 3, 3, 6, '#3a1470'); P(f.x - 2, f.y - 2, 5, 4, '#3a1470'); P(f.x - 1, f.y - 2, 3, 4, f.c); P(f.x - 1, f.y - 2, 1, 1, '#fff'); } else P(f.x, f.y, 2, 2, f.c); } c.globalAlpha = 1;
+  const m = $('slotmsg'), t = reach ? '<b class="rc2">リーチ！</b>' : sl.winT < 2.4 && !sl.run ? sl.msg : ''; if (m && m._h !== t) { m._h = t; m.innerHTML = t; m.className = t ? 'on' : ''; }
+}
+function slotSide() {
+  const e = $('slotside'); if (!e) return; const z = slotSt(), cost = slotCost(), fr = slotFree(), can = fr > 0 || G.gold >= cost;
+  e.innerHTML = '<div class="slnum"><span><img src="' + itemIcon('core') + '" class="ii">魔石 <b>' + fmtG(sl.show === null ? inv('core') : sl.show) + '</b></span><span><i class="coin"></i><b>' + fmtG(G.gold) + '</b></span></div>' +
+    '<button class="btn slgo" data-sl="go"' + (sl.run || sl.auto || !can ? ' disabled' : '') + '>' + (fr ? '無料で回す<small>あと' + fr + '回</small>' : '回す<small>' + fmtG(cost) + ' G</small>') + '</button>' +
+    '<button class="btn sub slau' + (sl.auto ? ' on' : '') + '" data-sl="auto"' + (!can && !sl.auto ? ' disabled' : '') + '>' + (sl.auto ? '自動を止める' : '自動で回す') + '</button>' +
+    '<div class="sltab">' + SLOT_PAY.map(x => '<div class="' + (sl.win === x && !sl.run && sl.winT < 2.4 ? 'on' : '') + '"><img src="' + slotIcon(x.k).toDataURL() + '"><b>' + (x.w ? '魔石 +' + x.w : 'もう1回') + '</b><small>' + (x.p * 100).toFixed(1) + '%</small></div>').join('') + '</div>' +
+    '<div class="fhint" style="text-align:left">今日 ' + z.n + '回。回すたびに8%ずつ高くなり、日付が変わると戻る。毎日1回無料。<br>777は遅くてもあと' + Math.max(1, SLOT_PITY - (z.pity || 0) + 1) + '回以内に出る</div>';
+}
+const slotOpen = () => panelOpen && panelPage === 'elem';
+function slotLoop(now) { if (!slotOpen() || !$('slotcv')) { sl.raf = 0; sl.auto = false; if (sl.run) { sl.run = 0; sl.show = null; } return; } const dt = Math.min(.05, (now - sl.last) / 1000 || 0); sl.last = now; slotTick(dt); slotPaint(); sl.raf = requestAnimationFrame(slotLoop); }
+function renderElem() {
+  if (!slotOpen()) return;
+  if (!$('slotcv')) $('pelem').innerHTML = '<div class="pcol slbox"><div class="ph"><b>魔石スロット</b><span>ゴールドで回して、魔石を当てる</span></div><div class="slcab"><canvas id="slotcv" width="' + SLW + '" height="' + SLH + '"></canvas><div id="slotmsg"></div></div></div><div class="pcol" id="slotside" style="padding-left:12px;border-left:1px solid rgba(255,255,255,.07)"></div>';
+  slotSide(); if (!sl.raf) { sl.last = performance.now(); sl.raf = requestAnimationFrame(slotLoop); }
 }
 $('pelem').addEventListener('click', e => {
-  const b = e.target.closest('[data-el],[data-elv]'); if (!b) return;
-  if (b.dataset.el) { const [c, k] = b.dataset.el.split(':'); heroData(c).el = k === 'none' ? null : k; rebuildParty(); save(); renderElem(); return; }
-  const k = b.dataset.elv, lv = elv(k), c = elvCost(lv); if (lv >= ELV_MAX || inv('spirit') < c) return toast('精霊の欠片が足りません（' + inv('spirit') + '/' + c + '）', '#ff8fa8');
-  addInv('spirit', -c); G.elv = G.elv || {}; G.elv[k] = lv + 1; save(); renderElem(); toast(elemTag(k) + '属性が Lv' + (lv + 1) + ' になった', ELEM[k].c);
+  const b = e.target.closest('[data-sl]'); if (e.target.id === 'slotcv') return sl.run ? sl.stopAt = sl.stopAt.map((v, i) => Math.min(v, sl.t + i * .12)) : slotSpin();
+  if (!b) return; if (b.dataset.sl === 'go') slotSpin(); else { sl.auto = !sl.auto; sl.wait = 0; slotSide(); }
 });
+// elements are gone: shards, and the ones already spent on levels, come back as free spins (5 shards = 1 spin, up to 60)
+function dropElements() {
+  const used = Object.values(G.elv || {}).reduce((t, n) => t + 3 * n * (n + 1) / 2, 0), all = ((G.inv && G.inv.spirit) || 0) + used; delete G.elv; if (G.inv) delete G.inv.spirit; for (const c in G.heroes) delete G.heroes[c].el;
+  if (all > 0) { const n = Math.min(60, Math.max(1, Math.floor(all / 5))); slotSt().free += n; save(); setTimeout(() => toast('🎰 属性がなくなり、精霊の欠片が<b>スロット無料 ' + n + '回</b>になった', '#d9b8ff'), 4000); }
+}
 $('chatbtn').addEventListener('click', () => setPanel(!(panelOpen && panelPage === 'chat'), 'chat'));
 $('vilbtn').addEventListener('click', () => setPanel(!(panelOpen && panelPage === 'village'), 'village'));
 $('pvillage').addEventListener('click', e => { const b = e.target.closest('[data-vb]'); if (!b) return; const id = b.dataset.vb, lv = vLv(id), c = vCost(id, lv); if (lv >= VMAX || G.gold < c) return; G.gold -= c; G.vil = G.vil || {}; G.vil[id] = lv + 1; toast('🏠 <b>' + VIL.find(v => v.id === id).n + '</b> が Lv' + (lv + 1) + ' になった', VIL.find(v => v.id === id).c); rebuildParty(); updHud(true); save(); renderVillage(); });
@@ -3317,23 +3406,6 @@ const DIFFS = [
   { n: 'ナイトメア', s: 'NM', c: '#b46cff' }, { n: 'ヘル', s: 'HL', c: '#ff5c7a' }, { n: 'インフェルノ', s: 'IF', c: '#ff9a3c' }];
 const DMAX = DIFFS.length - 1;
 const diffTag = (lp, short) => { const D = DIFFS[Math.min(DMAX, lp || 0)]; return '<b style="color:' + D.c + '">' + (short ? D.s : D.n) + '</b>'; };
-const ELEM = {
-  fire: { n: '火', c: '#ff6a3d' }, water: { n: '水', c: '#4fb3ff' }, wind: { n: '風', c: '#6fe08a' },
-  light: { n: '光', c: '#fff2a0' }, dark: { n: '闇', c: '#b46cff' }, earth: { n: '土', c: '#d4a35a' } };
-const EKEYS = ['fire', 'water', 'wind', 'light', 'dark'];   // the five elements a character can carry
-const REG_ELEM = ['wind', 'water', 'light', 'fire', 'fire', 'water', 'dark', 'wind'];
-const BEATS = { water: 'fire', fire: 'wind', wind: 'water', light: 'dark', dark: 'light' };
-const ELV_MAX = 10, elv = k => ((G.elv || {})[k] || 0);
-const elvCost = lv => 3 + lv * 3;   // 精霊の欠片
-const regionElem = () => G.loop >= 1 ? REG_ELEM[G.region % REG_ELEM.length] : null;   // elements appear from ハード on
-function elemMult(atkEl, defEl) {
-  if (!defEl) return 1;
-  if (!atkEl) return .85;                                 // plain weapons are a little weak against elemental foes
-  if (BEATS[atkEl] === defEl) return 1.4 + .06 * elv(atkEl);
-  if (BEATS[defEl] === atkEl) return .6;
-  return 1;
-}
-const elemTag = el => el ? '<b style="color:' + ELEM[el].c + '">' + ELEM[el].n + '</b>' : '';
 
 /* ===================== village ===================== */
 const VIL = [
@@ -3444,7 +3516,7 @@ const TITLES = [
   { id: 'win200', n: '闘技場の王', d: 'ランクマッチで200勝', ok: () => (G.pvp.w || 0) >= 200 },
   { id: 'allcls', n: 'オールラウンダー', d: '7職業すべてをLv50以上にする', ok: () => Object.keys(CLASSES).every(c => G.heroes[c] && G.heroes[c].lv >= 50) },
   { id: 'friends15', n: '人気者・極', d: 'フレンドを15人つくる', ok: () => (G.friends || []).length >= 15 },
-  { id: 'trialel', n: '属性使い', d: '属性の試練を3つすべて突破', ok: () => ['flame', 'gale', 'abyss'].every(k => (G.trials || {})[k]) },
+  { id: 'trialel', n: '三砦の覇者', d: '紅蓮の砦・疾風の谷・闇の帳をすべて突破', ok: () => ['flame', 'gale', 'abyss'].every(k => (G.trials || {})[k]) },
   { id: 'trialall', n: '試練の踏破者', d: '試練を7つすべて突破', ok: () => TRIALS.every(t => (G.trials || {})[t.id]) },
   { id: 'trial50', n: '試練の常連', d: '試練を合計50回突破', ok: () => Object.values(G.trials || {}).reduce((a, n) => a + n, 0) >= 50 },
   { id: 'friends', n: '人気者', d: 'フレンドを5人つくる', ok: () => (G.friends || []).length >= 5 }];
@@ -3608,7 +3680,7 @@ $('padmin').addEventListener('mousedown', e => {
 function delMsg(key) { if (!isAdmin()) return; const hd = Object.assign({}, CFG.hide || {}); hd[key] = 1; publishCfg({ hide: hd }); }
 
 /* ===================== chat & みんなの声 (retained per-player MQTT topics, no server) ===================== */
-const PATCH_NOTES = [["1.20.2", 230, "魔石を手に入りにくく（敵のドロップを約3分の1に、ゴールデンスライムは1個に）／試練の周回報酬は、試練ごとに1日1回（魔石3・メダル2）に。初クリアの報酬はそのまま"],["1.20.1", 229, "ゲームの名前が「Lumina Vanguard（ルミナ・ヴァンガード）」になりました！／新しいアイコンに（新しいアプリはzipで配布。セーブデータはそのまま引き継がれます）"],["1.20.0", 228, "属性に専用ページ（バーの✦ボタン）。強化は新素材「精霊の欠片」で行う（敵がまれに落とす・属性持ちやボスほど多い）／ハードから敵が属性攻撃をしてくる。その属性のレベルが低いと被ダメ1.5倍、上げるほど軽減、同じ属性を付けたキャラはさらに軽減／騎士・双剣士・鉄槌士などの近接キャラは自分から敵に突っ込んでいくように／ショップの値段を2倍に／敵を倒したときのゴールドを4割減"],["1.19.0", 227, "属性を5種類に。キャラごとに選んで付け、魔石で属性レベルを上げられる（キャラ画面）／試練のコース7つ（属性や職業を生かさないと突破できない）／グループだけのチャット／キャラを少し小さく、近接は前・遠距離は後ろに／ルーンのページが進むほど高く／おかえりボーナス・オフライン報酬・グループの強さを下方修正／ショップを値上げ／装備のゴールド効果を削除（会心ダメージに）"],["1.18.1", 226, "キャラのドット絵を高精細に（元の絵の細かさのまま表示）"],["1.18.0", 225, "キャラの見た目を新しいドット絵に／総合力の数字をインフレしにくい表示に／パッチノートを追加（みんなの声のとなり）／職業ペアの称号21種と称号を大幅追加／Windowsでチャットやアイテム画面を開くときのガタつきを修正"], ["1.17.0", 224, "職業ごとの必殺技／ボスに挑む石／新しい敵4種と色違い図鑑／レイド3分／魔石・オフライン報酬・韋駄天・蔵・幸運ルーンを下方修正"], ["1.16.2", 223, "長時間つけっぱなしで固まる問題の対策（保存のやりとりを軽く）"], ["1.16.1", 222, "チャットやほかの画面がはみ出さずスクロールできるように／ヒーラーの回復を控えめに／吟遊詩人に攻撃速度アップと回復の歌／ルーンのレベル表示を見やすく／図鑑を色分け"], ["1.16.0", 221, "MacとWindowsで同じサーバーにつながるように／NGワード／管理者モード／1時間ごとのレイド／プレイ時間／Lv100ごとに色が変わる5周レベル"], ["1.15.0", 220, "ドパ要素6つを追加"], ["1.14.4", 219, "金運の秘薬・知恵の書を値上げ／Macのユーザー名を使わないように"], ["1.14.3", 218, "横幅を小さくしすぎてボタンが隠れる不具合を修正"], ["1.14.2", 217, "小さいウィンドウで起動したら自動で元の大きさに戻す／つまみのダブルクリックで表示サイズもリセット"], ["1.14.1", 216, "小さいウィンドウのまま更新された人も元に戻せるように"], ["1.14.0", 215, "チャットとみんなの声（1日5通）／小さくしたときの表示崩れを修正／ルーン画面に全部収まるように／プレイ時間の称号"], ["1.13.1", 214, "長い数字でバーの表示が崩れないように"], ["1.13.0", 213, "難易度5段階追加と属性／村づくり／称号／倉庫（蔵のルーン）／移動速度ルーン／数字を全桁表示"], ["1.12.1", 212, "回復・力・守りの薬とふっかつの羽／クラフトを削除／ショップは魔石とバトルメダルで買う形に"], ["1.12.0", 211, "ランクマッチ（リアルタイム対戦・ランク報酬）／アイテム・ショップ・クラフト・図鑑／最初に名前を決める／不透明度の調整／下の装備欄と公平バトルを削除"], ["1.11.7", 210, "倒れたキャラが戦闘中でもすぐ消えるように（復活はステージクリア時）"], ["1.11.6", 209, "倒れたキャラはステージクリアまで復活しない／倒れたキャラは消える"], ["1.11.5", 208, "弓・魔導士の射程3倍／倒れたキャラは消える／経験値バー削除／⚙でバーの大きさと横幅を調整"], ["1.11.4", 207, "弓の射程アップ／武器がキャラごとの見た目と名前に／HPはキャラの下に常時表示"], ["1.11.3", 206, "吸血はミシック以上の装備だけに付くように"], ["1.11.2", 205, "宝箱のドロップ率を下げた（敵の攻撃とボスHPを少し調整）"], ["1.11.1", 204, "力・守り・富のルーンを下方修正"], ["1.11.0", 203, "装備ランクが10段階に（アンコモン〜プライマル）。エンシェント以上は合成限定"], ["1.10.2", 202, "レア装備を出にくく／ルーンを高く・控えめに／キャラ交代でHPが回復しないように／敵が並ばず群がるように"], ["1.10.1", 201, "全員Lv1からリスタート／遊んでいる人数の表示を削除"]];
+const PATCH_NOTES = [["1.21.0", 231, "「魔石スロット」が登場！ ゴールドで回して魔石を当てる（毎日1回無料。回すたびに少しずつ高くなり、翌日に戻る）／属性を廃止。相性・敵の属性攻撃・精霊の欠片がなくなりました。持っていた欠片と強化に使った欠片は、スロットの無料回数に交換されます／属性の試練3つを、職業と編成の試練に作り替え"],["1.20.2", 230, "魔石を手に入りにくく（敵のドロップを約3分の1に、ゴールデンスライムは1個に）／試練の周回報酬は、試練ごとに1日1回（魔石3・メダル2）に。初クリアの報酬はそのまま"],["1.20.1", 229, "ゲームの名前が「Lumina Vanguard（ルミナ・ヴァンガード）」になりました！／新しいアイコンに（新しいアプリはzipで配布。セーブデータはそのまま引き継がれます）"],["1.20.0", 228, "属性に専用ページ（バーの✦ボタン）。強化は新素材「精霊の欠片」で行う（敵がまれに落とす・属性持ちやボスほど多い）／ハードから敵が属性攻撃をしてくる。その属性のレベルが低いと被ダメ1.5倍、上げるほど軽減、同じ属性を付けたキャラはさらに軽減／騎士・双剣士・鉄槌士などの近接キャラは自分から敵に突っ込んでいくように／ショップの値段を2倍に／敵を倒したときのゴールドを4割減"],["1.19.0", 227, "属性を5種類に。キャラごとに選んで付け、魔石で属性レベルを上げられる（キャラ画面）／試練のコース7つ（属性や職業を生かさないと突破できない）／グループだけのチャット／キャラを少し小さく、近接は前・遠距離は後ろに／ルーンのページが進むほど高く／おかえりボーナス・オフライン報酬・グループの強さを下方修正／ショップを値上げ／装備のゴールド効果を削除（会心ダメージに）"],["1.18.1", 226, "キャラのドット絵を高精細に（元の絵の細かさのまま表示）"],["1.18.0", 225, "キャラの見た目を新しいドット絵に／総合力の数字をインフレしにくい表示に／パッチノートを追加（みんなの声のとなり）／職業ペアの称号21種と称号を大幅追加／Windowsでチャットやアイテム画面を開くときのガタつきを修正"], ["1.17.0", 224, "職業ごとの必殺技／ボスに挑む石／新しい敵4種と色違い図鑑／レイド3分／魔石・オフライン報酬・韋駄天・蔵・幸運ルーンを下方修正"], ["1.16.2", 223, "長時間つけっぱなしで固まる問題の対策（保存のやりとりを軽く）"], ["1.16.1", 222, "チャットやほかの画面がはみ出さずスクロールできるように／ヒーラーの回復を控えめに／吟遊詩人に攻撃速度アップと回復の歌／ルーンのレベル表示を見やすく／図鑑を色分け"], ["1.16.0", 221, "MacとWindowsで同じサーバーにつながるように／NGワード／管理者モード／1時間ごとのレイド／プレイ時間／Lv100ごとに色が変わる5周レベル"], ["1.15.0", 220, "ドパ要素6つを追加"], ["1.14.4", 219, "金運の秘薬・知恵の書を値上げ／Macのユーザー名を使わないように"], ["1.14.3", 218, "横幅を小さくしすぎてボタンが隠れる不具合を修正"], ["1.14.2", 217, "小さいウィンドウで起動したら自動で元の大きさに戻す／つまみのダブルクリックで表示サイズもリセット"], ["1.14.1", 216, "小さいウィンドウのまま更新された人も元に戻せるように"], ["1.14.0", 215, "チャットとみんなの声（1日5通）／小さくしたときの表示崩れを修正／ルーン画面に全部収まるように／プレイ時間の称号"], ["1.13.1", 214, "長い数字でバーの表示が崩れないように"], ["1.13.0", 213, "難易度5段階追加と属性／村づくり／称号／倉庫（蔵のルーン）／移動速度ルーン／数字を全桁表示"], ["1.12.1", 212, "回復・力・守りの薬とふっかつの羽／クラフトを削除／ショップは魔石とバトルメダルで買う形に"], ["1.12.0", 211, "ランクマッチ（リアルタイム対戦・ランク報酬）／アイテム・ショップ・クラフト・図鑑／最初に名前を決める／不透明度の調整／下の装備欄と公平バトルを削除"], ["1.11.7", 210, "倒れたキャラが戦闘中でもすぐ消えるように（復活はステージクリア時）"], ["1.11.6", 209, "倒れたキャラはステージクリアまで復活しない／倒れたキャラは消える"], ["1.11.5", 208, "弓・魔導士の射程3倍／倒れたキャラは消える／経験値バー削除／⚙でバーの大きさと横幅を調整"], ["1.11.4", 207, "弓の射程アップ／武器がキャラごとの見た目と名前に／HPはキャラの下に常時表示"], ["1.11.3", 206, "吸血はミシック以上の装備だけに付くように"], ["1.11.2", 205, "宝箱のドロップ率を下げた（敵の攻撃とボスHPを少し調整）"], ["1.11.1", 204, "力・守り・富のルーンを下方修正"], ["1.11.0", 203, "装備ランクが10段階に（アンコモン〜プライマル）。エンシェント以上は合成限定"], ["1.10.2", 202, "レア装備を出にくく／ルーンを高く・控えめに／キャラ交代でHPが回復しないように／敵が並ばず群がるように"], ["1.10.1", 201, "全員Lv1からリスタート／遊んでいる人数の表示を削除"]];
 const patchText = n => ((CFG.patch || {})[n[0]] != null ? CFG.patch[n[0]] : n[2]);
 const CHAT_T = id => 'dockhero-mac/v1/chat/' + id, VOICE_T = id => 'dockhero-mac/v1/voice/' + id;
 const VOICE_DAY = 5;
@@ -3803,12 +3875,12 @@ for (const c in SKILLS) if (CLASSES[c]) CLASSES[c].desc += '　必殺技「' + S
 
 /* ===================== trials: courses you can only beat with the right element or the right classes ===================== */
 const TRIALS = [
-  { id: 'flame', kind: '属性', n: '紅蓮の砦', c: '#ff6a3d', el: 'fire', foes: [{ k: 'imp', c: '#ff5a3a' }, { k: 'golem', c: '#c8502e' }, { k: 'wisp', c: '#ff8a3d' }], boss: { k: 'golem', c: '#ff3d1e', name: '紅蓮の番兵' },
-    rule: '炎の結界：水属性の攻撃しか通らない', need: '水属性のキャラ', mult: m => m.el === 'water' ? 1 : .08 },
-  { id: 'gale', kind: '属性', n: '疾風の谷', c: '#6fe08a', el: 'wind', foes: [{ k: 'crow', c: '#3a8a5a' }, { k: 'wolf', c: '#7ac88a' }, { k: 'bat', c: '#4aa86a' }], boss: { k: 'wolf', c: '#2a7a4a', name: '嵐狼ゲイル' },
-    rule: '風の結界：火属性の攻撃しか通らない', need: '火属性のキャラ', mult: m => m.el === 'fire' ? 1 : .08 },
-  { id: 'abyss', kind: '属性', n: '闇の帳', c: '#b46cff', el: 'dark', foes: [{ k: 'ghost', c: '#6a4aa2' }, { k: 'eye', c: '#8a3ad8' }, { k: 'skel', c: '#5a4a8a' }], boss: { k: 'ghost', c: '#4a2a8a', name: '闇の帳の主' },
-    rule: '闇の結界：光属性の攻撃しか通らない', need: '光属性のキャラ', mult: m => m.el === 'light' ? 1 : .08 },
+  { id: 'flame', kind: '職業', n: '紅蓮の砦', c: '#ff6a3d', foes: [{ k: 'imp', c: '#ff5a3a' }, { k: 'golem', c: '#c8502e' }, { k: 'wisp', c: '#ff8a3d' }], boss: { k: 'golem', c: '#ff3d1e', name: '紅蓮の番兵' },
+    rule: '炎の壁：矢も魔法も燃え尽きる。近接攻撃しか通らない', need: '騎士・双剣士・鉄槌士', mult: m => MELEE[CLASSES[m.cls].type] ? 1 : .08 },
+  { id: 'gale', kind: '職業', n: '疾風の谷', c: '#6fe08a', foes: [{ k: 'crow', c: '#3a8a5a' }, { k: 'wolf', c: '#7ac88a' }, { k: 'bat', c: '#4aa86a' }], boss: { k: 'wolf', c: '#2a7a4a', name: '嵐狼ゲイル' },
+    rule: '素早い敵：双剣士と弓使いの攻撃しか当たらない', need: '双剣士・弓使い', mult: m => (m.cls === 'rogue' || m.cls === 'archer') ? 1 : .08 },
+  { id: 'abyss', kind: '編成', n: '闇の帳', c: '#b46cff', foes: [{ k: 'ghost', c: '#6a4aa2' }, { k: 'eye', c: '#8a3ad8' }, { k: 'skel', c: '#5a4a8a' }], boss: { k: 'ghost', c: '#4a2a8a', name: '闇の帳の主' },
+    rule: '闇の結界：違う職業が3人そろわないと攻撃が通らない', need: '違う職業を3人', mult: () => new Set(party.map(x => x.cls)).size >= 3 ? 1 : .08 },
   { id: 'iron', kind: '職業', n: '鋼鉄の巨兵', c: '#9fb0c8', foes: [{ k: 'golem', c: '#8a9ab0' }, { k: 'crab', c: '#7a8aa0' }, { k: 'snail', c: '#9aa8b8' }], boss: { k: 'golem', c: '#c0d0e0', name: '鋼鉄の巨兵' },
     rule: '鋼の装甲：鉄槌士の打撃と魔導士の魔法しか通らない', need: '鉄槌士・魔導士', mult: m => (m.cls === 'smith' || m.cls === 'mage') ? 1 : .1 },
   { id: 'sky', kind: '職業', n: '天空の群れ', c: '#8fc4ff', foes: [{ k: 'bat', c: '#5a7ad8' }, { k: 'crow', c: '#3a4a8a' }, { k: 'imp', c: '#7a8aff' }, { k: 'eye', c: '#8fc4ff' }], boss: { k: 'bat', c: '#2a3aa8', name: '空の女王' },
@@ -3871,7 +3943,6 @@ const ITEMS = {
   box3: { n: 'エピック装備箱', ic: 'box', c: '#b46cff', d: '開けるとエピック装備が1つ出る', box: 3 },
   box4: { n: 'レジェンド装備箱', ic: 'box', c: '#ffc94d', d: '開けるとレジェンド装備が1つ出る', box: 4 },
   box5: { n: 'ミシック装備箱', ic: 'box', c: '#ff5c7a', d: '開けるとミシック装備が1つ出る', box: 5 },
-  spirit: { n: '精霊の欠片', ic: 'star', c: '#7ff4ff', mat: 1, d: '属性の強化に使う素材。敵がまれに落とす（属性を持つ敵やボスほどよく落とす）' },
   core: { n: '魔石', ic: 'crystal', c: '#b46cff', mat: 1, d: 'ショップで使う通貨。強い敵（エリート）やボスが落とす' } };
 // shop currencies: 魔石 (from adventuring) and バトルメダル (from ranked matches). Gold can't buy anything here.
 const SHOP_C = [['luck', 60], ['wise', 60], ['box3', 120], ['box4', 360]];
@@ -3902,7 +3973,6 @@ function dexFoe(e) { G.dex = G.dex || { f: {}, g: {} }; if (!e.boss) G.dex.f[e.k
 function dexMigrate() { const f = (G.dex || {}).f; if (!f || G.dex.v2) return; for (const V of FOE_VARS) if (f[V.k] && !Object.keys(f).some(x => x.startsWith(V.k + '@'))) f[V.v] = 1; G.dex.v2 = 1; }
 function dexGear(it) { G.dex = G.dex || { f: {}, g: {} }; const k = it.s + ':' + it.r; if (!G.dex.g[k]) G.dex.g[k] = 1; }
 function dropMats(e) {
-  { const sp = e.boss ? 2 + Math.floor(Math.random() * 3) : Math.random() < (e.elite ? .18 : .02) * (e.el ? 2.5 : 1) ? 1 : 0; if (sp) { addInv('spirit', sp); pops.push({ x: e.x, y: GROUND - 30, t: 0, s: '精霊' + (sp > 1 ? '×' + sp : ''), c: '#7ff4ff' }); } }
   const n = e.boss ? 1 + Math.floor(Math.random() * 2) : e.elite ? (Math.random() < .1 ? 1 : 0) : (Math.random() < .004 ? 1 : 0);
   if (!n) return; addInv('core', n);
   pops.push({ x: e.x, y: GROUND - 22, t: 0, s: '魔石' + (n > 1 ? '×' + n : ''), c: '#c99bff' });
@@ -4115,7 +4185,7 @@ function hype(t, sub, col, rb) {
   h.classList.remove('show'); void h.offsetWidth; h.classList.add('show'); document.body.classList.add('hyping'); clearTimeout(hype._t); hype._t = setTimeout(() => document.body.classList.remove('hyping'), 2000);
 }
 function makeGolden(e) {
-  G.gpity = 0; e.golden = 1; e.k = 'slime'; e.c = '#ffd23a'; e.elite = false; e.el = null; e.atk = 0; const dps = party.filter(m => !m.down).reduce((t, m) => t + m.st.atk * m.st.aps * (1 + m.st.crit * (m.st.critMul - 1)), 0) * atkBuff() * itemAtk(); e.max = Math.max(e.max, dps * rnd(1.5, 2)); e.hp = e.max; e.life = 5.5; e.spd = (FOE.slime || [1, 9])[1] * 1.3;
+  G.gpity = 0; e.golden = 1; e.k = 'slime'; e.c = '#ffd23a'; e.elite = false; e.atk = 0; const dps = party.filter(m => !m.down).reduce((t, m) => t + m.st.atk * m.st.aps * (1 + m.st.crit * (m.st.critMul - 1)), 0) * atkBuff() * itemAtk(); e.max = Math.max(e.max, dps * rnd(1.5, 2)); e.hp = e.max; e.life = 5.5; e.spd = (FOE.slime || [1, 9])[1] * 1.3;
   hype('GOLDEN SLIME!', '逃げられる前に倒せ！', '#ffd23a'); toast('<b style="color:#ffe08a">ゴールデンスライム</b> があらわれた！', '#ffd23a');
 }
 function goldenKill(e, gold) {
@@ -4235,7 +4305,7 @@ function frame(now) {
 load(); setTimeout(() => { if (G.seenPatch && G.seenPatch !== GAME_VERSION) toast('✨ v' + GAME_VERSION + ' にアップデートしました <button class="mini-btn" onclick="showPatchNotes()">パッチノートを見る</button>', '#7dffa8'); else if (!G.seenPatch) G.seenPatch = GAME_VERSION; updChatBadge(); }, 1800); if (G.name && window.__DH_USER && G.name === String(window.__DH_USER).trim().slice(0, 12)) { G.name = ''; save(); } G.loop = Math.min(DMAX, G.loop || 0); try { dexMigrate(); } catch (e) { } if (!G.name && !G.skipName) askName(); $('itemic').src = itemIcon('luck'); if (G.inv) for (const k in G.inv) if (!ITEMS[k]) delete G.inv[k]; if (G.buffs) { delete G.buffs.pow; delete G.buffs.guard; } G.dex = G.dex || { f: {}, g: {} }; G.bag.forEach(dexGear); for (const c in G.heroes) for (const k of SLOTS) if (G.heroes[c].gear[k]) dexGear(G.heroes[c].gear[k]); G.ui = Object.assign({ k: 1, w: 1, o: 1 }, G.ui || {}); applyUI(true); resize(); updGear(); updHud(true);
 if (G._refund) { const b = G._refund; delete G._refund; setTimeout(() => toast('強化ボタン廃止のため <b style="color:#ffe08a">' + fmtG(b) + ' G</b> を返却しました。ルーン（ᚱ）に使えます', '#ffd25e'), 2500); }
 if (G.grp && G.grp.code) setTimeout(() => grpJoin(G.grp.code, false), 1200);
-setTimeout(socStart, 2000);
+setTimeout(socStart, 2000); dropElements();
 setTimeout(dopaStart, 1400);
 hero.x = 0; camX = hero.x - IW * .3;
 setTimeout(chapterTitle, 250);
